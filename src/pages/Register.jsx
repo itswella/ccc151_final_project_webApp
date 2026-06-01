@@ -5,6 +5,11 @@ import Logo from '../components/Logo.jsx';
 
 export default function Register() {
   const { signUp } = useAuth();
+  const [firstName, setFirstName] = useState('');
+  const [middleName, setMiddleName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [gender, setGender] = useState('');
+  const [birthdate, setBirthdate] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
@@ -16,7 +21,22 @@ export default function Register() {
     setLoading(true);
     setError(null);
 
-    const { error: signUpError } = await signUp({ email, password });
+    if (!firstName || !lastName || !gender || !birthdate || !email || !password) {
+      setError('Please fill in all required fields.');
+      setLoading(false);
+      return;
+    }
+
+    const { error: signUpError } = await signUp({
+      firstName,
+      middleName,
+      lastName,
+      gender,
+      birthdate,
+      email,
+      password,
+    });
+
     if (signUpError) {
       setError(signUpError);
     } else {
@@ -32,6 +52,32 @@ export default function Register() {
         <div className="auth-card">
           <h1>Create your Budget Buddy account</h1>
           <form onSubmit={handleSubmit} className="auth-form">
+            <label>
+              First name
+              <input value={firstName} onChange={(e) => setFirstName(e.target.value)} type="text" placeholder="First name" />
+            </label>
+            <label>
+              Middle name
+              <input value={middleName} onChange={(e) => setMiddleName(e.target.value)} type="text" placeholder="Middle name" />
+            </label>
+            <label>
+              Last name
+              <input value={lastName} onChange={(e) => setLastName(e.target.value)} type="text" placeholder="Last name" />
+            </label>
+            <label>
+              Gender
+              <select value={gender} onChange={(e) => setGender(e.target.value)}>
+                <option value="">Select gender</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="non-binary">Non-binary</option>
+                <option value="prefer not to say">Prefer not to say</option>
+              </select>
+            </label>
+            <label>
+              Birthdate
+              <input value={birthdate} onChange={(e) => setBirthdate(e.target.value)} type="date" />
+            </label>
             <label>
               Email
               <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="you@example.com" />

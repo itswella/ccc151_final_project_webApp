@@ -5,6 +5,7 @@ import Charts from './pages/Charts.jsx';
 import Assessments from './pages/Assessments.jsx';
 import Reports from './pages/Reports.jsx';
 import Profile from './pages/Profile.jsx';
+import Settings from './pages/Settings.jsx';
 import SignIn from './pages/SignIn.jsx';
 import Register from './pages/Register.jsx';
 import { AuthProvider, useAuth } from './lib/authContext.jsx';
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="assessments" element={<Assessments />} />
           <Route path="reports" element={<Reports />} />
           <Route path="profile" element={<Profile />} />
+          <Route path="settings" element={<Settings />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

@@ -33,19 +33,29 @@ export function AuthProvider({ children }) {
       setUser(loggedUser);
       return { error: null };
     } catch (error) {
-      return { error: error?.error || 'Unable to sign in' };
+      const message = error?.error || error?.message || 'Unable to sign in';
+      return { error: message };
     }
   };
 
-  const signUp = async ({ email, password }) => {
+  const signUp = async ({ firstName, middleName, lastName, gender, birthdate, email, password }) => {
     try {
-      const { token, user: registeredUser } = await api.post('/api/auth/register', { email, password });
+      const { token, user: registeredUser } = await api.post('/api/auth/register', {
+        firstName,
+        middleName,
+        lastName,
+        gender,
+        birthdate,
+        email,
+        password,
+      });
       localStorage.setItem('bb_token', token);
       setSession(true);
       setUser(registeredUser);
       return { error: null };
     } catch (error) {
-      return { error: error?.error || 'Unable to register' };
+      const message = error?.error || error?.message || 'Unable to register';
+      return { error: message };
     }
   };
 

@@ -8,7 +8,16 @@ export default function Profile() {
       <h1>Profile</h1>
       <div className="profile-card">
         <p>
+          <strong>Name:</strong> {user?.firstName} {user?.middleName} {user?.lastName}
+        </p>
+        <p>
           <strong>Email:</strong> {user?.email}
+        </p>
+        <p>
+          <strong>Gender:</strong> {user?.gender || 'Not provided'}
+        </p>
+        <p>
+          <strong>Birthdate:</strong> {user?.birthdate || 'Not provided'}
         </p>
         <p>
           <strong>User ID:</strong> {user?.id}

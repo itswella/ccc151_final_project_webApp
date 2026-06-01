@@ -2,11 +2,12 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/authContext.jsx';
 
 const navItems = [
-  { label: 'Home', to: '/' },
-  { label: 'Charts', to: '/charts' },
-  { label: 'Assessments', to: '/assessments' },
-  { label: 'Reports', to: '/reports' },
-  { label: 'Profile', to: '/profile' },
+  { label: 'Home', to: '/', icon: '🏠' },
+  { label: 'Charts', to: '/charts', icon: '📊' },
+  { label: 'Assessments', to: '/assessments', icon: '📝' },
+  { label: 'Reports', to: '/reports', icon: '📄' },
+  { label: 'Settings', to: '/settings', icon: '⚙️' },
+  { label: 'Profile', to: '/profile', icon: '👤' },
 ];
 
 export default function Layout() {
@@ -26,7 +27,13 @@ export default function Layout() {
           <div className="brand-subtitle">Smart budgeting for mindful spending</div>
         </div>
         <div className="header-actions">
-          <span>{user?.email}</span>
+          <div className="user-display">
+            <span className="user-avatar">👤</span>
+            <div className="user-info">
+              <span className="user-name">{user?.firstName || 'User'}</span>
+              <span className="user-email">{user?.email}</span>
+            </div>
+          </div>
           <button className="ghost-button" onClick={onLogout}>Sign out</button>
         </div>
       </header>
@@ -41,7 +48,8 @@ export default function Layout() {
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
               end={item.to === '/'}
             >
-              {item.label}
+              <span className="nav-icon">{item.icon}</span>
+              <span className="nav-label">{item.label}</span>
             </NavLink>
           ))}
         </nav>

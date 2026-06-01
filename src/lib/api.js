@@ -16,7 +16,19 @@ async function request(path, options = {}) {
     headers,
   });
 
-  const result = await response.json();
+  // Some error responses or 204s may have empty bodies; handle gracefully
+  const text = await response.text();
+  let result = {};
+  if (text) {
+    try {
+      result = JSON.parse(text);
+    } catch (e) {
+      // If parsing fails, and response is OK, return raw text; otherwise throw generic error
+      if (response.ok) return { text };
+      throw { error: 'Invalid JSON response from server' };
+    }
+  }
+
   if (!response.ok) {
     throw result;
   }
