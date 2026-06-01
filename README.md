@@ -11,17 +11,23 @@ A React budget tracking app with authentication and MySQL persistence via a loca
 
 ### 1. Configure Environment Variables
 
-Copy `.env.example` to `.env` and update with your MySQL credentials:
+Copy `.env.example` to `.env` and update any MySQL credentials if needed:
 
 ```bash
-VITE_API_BASE=http://localhost:3001
+cp .env.example .env
+```
+
+The default values are:
+
+```bash
+VITE_API_BASE=http://localhost:3002
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=
 DB_NAME=budget_buddy
 JWT_SECRET=budget-buddy-super-secret-key-change-in-production
-PORT=3001
+PORT=3002
 ```
 
 ### 2. Initialize Database
@@ -32,15 +38,28 @@ Run the database initialization script to create the schema:
 node init-db.js
 ```
 
-This creates the `budget_buddy` database and three tables: `users`, `expenses`, and `incomes`.
+This creates the `budget_buddy` database and the required tables: `users`, `expenses`, `incomes`, and `wallets`.
 
-### 3. Install Dependencies
+### 3. Seed Demo Data
+
+Run the demo seeding script to create a shared demo user and sample transactions:
+
+```bash
+npm run demo
+```
+
+Use the demo account to sign in:
+
+- Email: `demo@budgetbuddy.com`
+- Password: `Demo1234`
+
+### 4. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Start Services
+### 5. Start Services
 
 In one terminal, start the backend API server:
 
@@ -48,7 +67,7 @@ In one terminal, start the backend API server:
 npm run server
 ```
 
-The backend will listen on `http://localhost:3001`.
+The backend will listen on `http://localhost:3002`.
 
 In another terminal, start the frontend dev server:
 
